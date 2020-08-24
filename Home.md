@@ -46,7 +46,30 @@ The ```Inverted``` checkbox allows you to reverse the pin operation.  This is ha
 To get Pin #37 to do something we need to add some triggers to it.  We are going to tell the pin what should turn it on and what should turn it off.  First, we will add the on trigger for the valve by clicking the ```+``` icon in the triggers list.
 
 ### Step 1 - Assign the connection
-In the previous section we defined a connection to nodejs-PoolController.  Select this connection from the dropdown to display the options for configuring a trigger on this connection.
+In the previous section we defined a connection to nodejs-PoolController.  Select this connection from the dropdown to display the options for configuring a trigger on this connection.  Once we have selected Pool Controller as the desired connection, another dropdown will be added to the display for the ```Event Name``` that will be monitored for the trigger.  After you have selected the connection, set the ```Desired State``` to on since we want to turn the pin on with this trigger.  We will add another trigger to turn the pin off after we have saved this one.
+
+### Step 2 - Define the trigger event
+From the ```Event Name``` dropdown select the valve option.  Additional options will then appear in the dialog to further refine the filter for the trigger.  The valve event is sent from nodejs-PoolController whenever the state of the valve changes.  In this case the payload contains a property called ```isDiverted``` that is either true or false.  This will be automatically selected as this is the only defined binding for valves at the moment.
+
+Triggers can be defined for valves that are controlled by your Outdoor Control Panel (OCP)(e.g. IntelliCenter, IntelliTouch, EasyTouch...etc) as well as virtual ones defined in the dashPanel application.  When you define a virtual valve in dashPanel you define the pin # associated with it.  We are defining a trigger on a virtual valve in this instance so we will leave the ```Id``` field blank.  Because we have left this field blank, it will use the ```Pin Id``` defined in dashPanel to determine if this is the valve we mean.  In this case you would set ```Pin #``` in dashPanel to 37 for this valve.  If this were a trigger for the Valve A for instance you would set the Id field to 1.
+
+### Step 3 - Set up the Binding
+In the previous step we defined which valve we are referring to.  Now we need to tell the trigger what it should look at in order to fire.  The binding is simply an expression so select the dropdowns on the binding line to reflect what should turn on the pin and trigger the relay to closed.  When complete the screen should look like the following.  If this were a word problem the answer would be... "Trigger Pin #37 to on when we get a valve event that has a pinId of 37 and the isDiverted value equals true."  When you have finished press the ```Save``` button and this trigger will be added to the ```Triggers``` list for the pin.  To close the window press ```Cancel``` or the ```X``` in the top right corner.
+
+![image](https://user-images.githubusercontent.com/47839015/91083492-3e211c80-e5ff-11ea-85d3-c16edd74a470.png)
+
+### Step 4 - Add a Trigger to Turn it Off
+Complete steps 1-3 to create a trigger that sets the state to off when the ```isDiverted``` value is false.
+![image](https://user-images.githubusercontent.com/47839015/91083894-edf68a00-e5ff-11ea-9a7b-fd505b04a1c9.png)
+
+### Step 5 - Reset the Server
+When you get here your Pin definition should look like the following.
+
+![image](https://user-images.githubusercontent.com/47839015/91084134-58a7c580-e600-11ea-96f4-09d5efecdad6.png)
+
+Make sure the ```Is Active``` checkbox is checked and you have pressed the ```Save Pin``` button after checking it.  Then click on the ```General Tab```.  From there press the ```Reset Server``` button to tell REM to start monitoring the pins we defined with new triggers.  The node console will announce events as they come through to allow you to check your configuration.
+
+
 
 
 
