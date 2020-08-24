@@ -69,6 +69,7 @@ When you get here your Pin definition should look like the following.
 
 Make sure the ```Is Active``` checkbox is checked and you have pressed the ```Save Pin``` button after checking it.  Then click on the ```General Tab```.  From there press the ```Reset Server``` button to tell REM to start monitoring the pins we defined with new triggers.  The node console will announce events as they come through to allow you to check your configuration.
 
+![image](https://user-images.githubusercontent.com/47839015/91085386-3d3dba00-e602-11ea-862c-723fef097887.png)
 
 
 
