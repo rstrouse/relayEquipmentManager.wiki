@@ -3,6 +3,7 @@ REM can be easily configured through an interactive web interface.  This interfa
 
 ## Set the Board Type
 The first thing you must do is identify the type of board you have.  This will allow REM to provide simple mapping between the GPIO pin layouts and the chip mapping for triggers you defined.  Once you have selected the correct board type, press the ```Save Settings``` button to commit your changes.
+
 ![image](https://user-images.githubusercontent.com/47839015/91075603-2fcd0380-e5f3-11ea-98ca-2ebf2141c7d0.png)
 
 ## Configure Connections
