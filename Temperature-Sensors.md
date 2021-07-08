@@ -53,6 +53,7 @@ Once you do this another tab should appear and the bus will be listed in the I2c
 
 ### Step 2: Introduce REM to your ADC
 Now that REM knows all about your I2c bus.  You need to tell it that there is an ADC at the address you set up for the hat.  If you have done everything correctly the address should automatically appear in the I2c - Bus #1 tab.  If you have a lot of other devices it may not be the only one.  Refer to the documentation for the hat if you have any questions as to which address is selected for it.  Sometimes there is a jumper block on the board that will tell you which address is selected.
+**NOTE**: You may need to click the + on the Devices List then Re-scan if your device does not show up right away.
 
 ![image](https://user-images.githubusercontent.com/47839015/124996546-f714fd80-dffd-11eb-8f2b-a8ddc8670949.png)
 
