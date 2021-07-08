@@ -91,3 +91,6 @@ From the Feeds tab click the + sign on the Device Value Feeds list and an Add Fe
 The choice for the Property dropdown will be dependent upon your pool setup in njsPC.  If you are set up as a shared pool/spa or a single body and this represents your water temperature select waterSensor1.  If you are a dual body setup then select waterSensor2 for the second body temperature and waterSensor1 for the first body.  If this is the solar temperature select the solarSensor that corresponds to the heater number.  In most cases you are selecting solarSensor1 but up to 4 separate solar arrays are supported.  Finally, if this is an air sensor then select that.  Once you made your selection click the save button and njsPC will now be getting the temperatures from your new probes.
 
 ![image](https://user-images.githubusercontent.com/47839015/125001088-b8d00c00-e006-11eb-8278-5c328c1a55db.png)
+
+### Step 6: Join the Party
+Now that the temp hardware and feeds have been set and you added the sensors you needed, you can calibrate the sensors in njsPC by telling it what the temperature should be.
