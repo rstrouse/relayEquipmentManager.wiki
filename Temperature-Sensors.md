@@ -38,5 +38,56 @@ So what you are looking at is the basic wiring hookup.  The terminal block termi
 Now that you are familiar with the connection points, connect a 10kOhm resistor to the 3v3 connection. Then connect the other end of this to one of the AIN[0-3] connections for the ADC.  Finally, connect one wire from the thermistor to this same AIN[0-3] connection and the other wire to GND.  While it typically doesn't matter which thermistor wire goes where, if you have a black wire connect it to the GND and if you have a red or white wire connect it to the AINx.  There you have it you have divided the voltage and conquered.  In simple terms what we have done is to "pull-down" the 3v3 voltage to 0 using the 10kOhm resistor so that we are measuring only the remaining voltage after the thermistor has had its way with it.
 
 ## Software
-If you made it to here your hardware should all be configured meaning the thermistors that you want the temperature from have been wired to the ADC and the Raspberry Pi has been turned back on.  If you are using an I2c or SPI hat make sure you enable the interface on your Raspberry Pi.  There are a ton of step by steps out there so I won't write another but here is one that uses pictures.
+If you made it to here your hardware should all be configured meaning the thermistors that you want the temperature from have been wired to the ADC and the Raspberry Pi has been turned back on.  If you are using an I2c or SPI hat make sure you enable the interface on your Raspberry Pi.  There are a ton of step by steps out there so I won't write another but here is one that uses pictures.  You can ignore all the programming python/c++ crap at the end of it because we have made it so you don't need to do any of that.
 [Enable I2c](https://learn.sparkfun.com/tutorials/raspberry-pi-spi-and-i2c-tutorial/i2c-on-pi)
+
+At this point you should have your hardware set up, REM Installed, and I2c enabled on the Pi.  What follows is a Step by Step to start reading the Thermistor(s)
+### Step 1: Introduce REM to your I2c Bus
+REM will not let you configure I2c devices until you identify the bus so from the general tab click the + sign on the I2c Buses list and a dialog will appear.  If you don't know what an I2c Bus number is then leave this as 1 but if you do know then REM will support multiple I2c buses on a single pi.  Then click the Create Bus button.
+
+![image](https://user-images.githubusercontent.com/47839015/124995032-95ec2a80-dffb-11eb-861e-1c7108b9e590.png)
+
+Once you do this another tab should appear and the bus will be listed in the I2c Buses list.
+
+![image](https://user-images.githubusercontent.com/47839015/124995489-5114c380-dffc-11eb-9871-d46657003c43.png)
+
+### Step 2: Introduce REM to your ADC
+Now that REM knows all about your I2c bus.  You need to tell it that there is an ADC at the address you set up for the hat.  If you have done everything correctly the address should automatically appear in the I2c - Bus #1 tab.  If you have a lot of other devices it may not be the only one.  Refer to the documentation for the hat if you have any questions as to which address is selected for it.  Sometimes there is a jumper block on the board that will tell you which address is selected.
+
+![image](https://user-images.githubusercontent.com/47839015/124996546-f714fd80-dffd-11eb-8f2b-a8ddc8670949.png)
+
+Once you figure this out click on the address in the Devices list, check the Is Active checkbox and select ADS1x15 ADC from the Device dropdown.  Then click Save Device
+
+### Step 3: Introduce your ADC to the Connected Ports
+The ADC now needs to know how to read the analog input channels where the thermistors are connected.  So if you connected the Thermistor to AIN0 then you will configure Channel #1 if you connected to AIN3 then you will configure Channel #4.  Click the gears icon next to the channel.  A dialog will appear allowing you to name the input.  Check the Enabled checkbox and give it a meaningful name.  For the Power Gain dropdown we are using 3v3 for the VCC (Voltage Collector to Collector) so select 2.048v there.  If you are drawing outside the lines of this guide a bit and are using 5v VCC then select 4.096 for the Power Gain.  If you want to know more about this setting you can burn a couple of hours on your favorite search engine.
+
+After you have made your changes to the Edit Channel dialog click the save button to dismiss it.  This does not save the channel settings back to REM at this point it only saves them locally on the browser until you configure all the channels.  When you are done setting up all your channels press the Save Device button.  The channels that you have configured should start reading the voltage from the divider we created earlier.
+
+![image](https://user-images.githubusercontent.com/47839015/124997912-54aa4980-e000-11eb-8ae2-cecad2c55d6f.png)
+
+### Step 4: Create a Temperature Probe
+As you can tell from the last step we now have an ADC that is reading voltage.  Well that isn't very useful for telling temperature.  What we want to know is what that voltage means in regard to temperature.  So to do that we need to create a 10k Temperature probe on REM so from the Generic Devices Tab, click the + in the Devices List.  Select 10k Temperature Probe, Give it a name and select the units.  On the Input Value section select Voltage and set 3.3 in the Vcc Ref field.  If you are familiar with ADCs you will know what to do if you want to use the raw ADC value.  For our purposes the voltage will work a treat.  Once you are done doing that press the save button.
+
+![image](https://user-images.githubusercontent.com/47839015/124998941-17df5200-e002-11eb-9f3f-1f2e0aeecf5d.png)
+
+### Step 5: Feed your Temperature Probe
+Now that you have set all this up you need to start feeding the voltage readings from the ADC into your new temperature probe.  So go back to the I2c Bus #1 tab and click on the ADC device we created earlier. The device definition should appear next to the Devices list.  Click the Feeds tab and press the + sign on the list of feeds.
+
+In the Connection dropdown select Internal Devices.  Set the Send Value to the channel voltage and select the to Device to be the probe we set up earlier.  The input on that will always be adcValue.  Once you have all of this set up click the Save button to save the feed.  You can leave the other options alone for now.  However, these can be used to smooth out the readings if you are seeing too many temperature changes for your liking.  At this point the Temperature Probe(s) you set up on the Generic Devices tab are now translating the voltage into temperature.
+
+![image](https://user-images.githubusercontent.com/47839015/124999506-25e1a280-e003-11eb-961c-bee8e05d57f6.png)
+
+### Step 6: Invite Others to the Part
+Now that all the components have gotten to know each other we can now send the temperature off to whatever needs it including nodejs-PoolController.  If you haven't set up a connection to njsPC yet.  Click the + on the Connections list from the General tab then fill out the connection information for nodejs-Pool Controller.  If you have ssdp enabled on njsPC you may also search for the server.  When you are done press the Save button then the cancel button.
+
+![image](https://user-images.githubusercontent.com/47839015/125000261-e0be7000-e004-11eb-8250-2c8ceb007a85.png)
+
+Now lets feed the temperature to njsPC.  Click on the Generic Devices tab then press the edit icon in the Devices list next to the probe we want to feed to njsPC.  At this point it should be reading temperature from the ADC.
+
+![image](https://user-images.githubusercontent.com/47839015/125000586-8eca1a00-e005-11eb-9622-8406bb4ecc35.png)
+
+From the Feeds tab click the + sign on the Device Value Feeds list and an Add Feed to Generic device dialog will appear.  Choose the connection you set up for nodejs-PoolController select Temperature as the send value then select temps as the socket event for njsPC.  
+
+The choice for the Property dropdown will be dependent upon your pool setup in njsPC.  If you are set up as a shared pool/spa or a single body and this represents your water temperature select waterSensor1.  If you are a dual body setup then select waterSensor2 for the second body temperature and waterSensor1 for the first body.  If this is the solar temperature select the solarSensor that corresponds to the heater number.  In most cases you are selecting solarSensor1 but up to 4 separate solar arrays are supported.  Finally, if this is an air sensor then select that.  Once you made your selection click the save button and njsPC will now be getting the temperatures from your new probes.
+
+![image](https://user-images.githubusercontent.com/47839015/125001088-b8d00c00-e006-11eb-8278-5c328c1a55db.png)
