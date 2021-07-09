@@ -8,12 +8,19 @@ REM has built in support for 10k thermistors.  The algorithms to convert the res
 This parts list will give you the ability to connect up to 4 temperature probes to your pi.  These parts are readily available and very inexpensive.
 
 1 - ADC: You can use any I2c controller for this but the easiest ones to implement are based upon the Texas Instruments ADS11x5 chip.  There are also a number of pi hats that make the job as simple as plugging it into the pi.  You may also use one of the several automation cards out there that have a 0-10v inputs to read the probe.  As of this writing only the ADS1115 and ADS1105 hats are supported.  We have not written the driver for the ADS1256 chip yet.
-Some Suggested Hats
+
+Some Suggested Hats:
 * Seeed Studios 4-Channel 16-bit ADC - [ADC Hat](https://www.seeedstudio.com/4-Channel-16-Bit-ADC-for-Raspberry-Pi-ADS1115.html)
 * Pimoroni Automation Hat - [Automation Hat](https://shop.pimoroni.com/products/automation-hat)
 * Sequent Microsystems MEGA-IND - [Mega IND](https://sequentmicrosystems.com/products/raspberry-pi-industrial-automation?variant=37993168666819)
 
-While a hat only requires plugging it into the 40 pin connector of the pi, you may also use any of circuits based upon the ADS1115 or ADS1015.
+While a hat only requires plugging it into the 40 pin connector of the pi, you may also use any of circuits based upon the ADS1115 or ADS1015. These standalone circuits require simply connecting to the I2c bus through the SDA and SCL pins on the pi.
+
+Some Suggested Standalone Circuits:
+* Adafruit [ADS1115 16-bit](https://www.adafruit.com/product/1085) 
+* Adafruit [ADS1015 12-bit](https://www.adafruit.com/product/1083)
+* Sparkfun [12 Bit ADC](https://www.sparkfun.com/products/15334)
+* One of the myriad of off-brand circuits based upon the ADS1115 or ADS1015
 
 2 - Thermistor: If you desire to read the water temperature on your pool with REM we suggest you get a 10k thermistor that is either encased in plastic or uses a stainless steel thermowell.  In any case both of these are installed by drilling a small hole into your plumbing somewhere then the probe is simply clamped to the pipe.  The ones designed for pool water temperature are the easiest to install.
 Some Suggested Thermistors (Anything that is a 10k thermistor)
