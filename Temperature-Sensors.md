@@ -13,7 +13,9 @@ Some Suggested Hats
 * Pimoroni Automation Hat - [Automation Hat](https://shop.pimoroni.com/products/automation-hat)
 * Sequent Microsystems MEGA-IND - [Mega IND](https://sequentmicrosystems.com/products/raspberry-pi-industrial-automation?variant=37993168666819)
 
-2 - Thermistor: If you desire to read the water temperature on your pool with REM we suggest you get a 10k thermistor that is either encased in plastic or uses a stainless steel thermowell.  In any case both of these are installed by drilling a small hole into your somewhere after your filter then simply clamped to the pipe.  The ones designed for pool water temperature are the easiest to install.
+While a hat only requires plugging it into the 40 pin connector of the pi, you may also use any of circuits based upon the ADS1115 or ADS1015.
+
+2 - Thermistor: If you desire to read the water temperature on your pool with REM we suggest you get a 10k thermistor that is either encased in plastic or uses a stainless steel thermowell.  In any case both of these are installed by drilling a small hole into your plumbing somewhere then the probe is simply clamped to the pipe.  The ones designed for pool water temperature are the easiest to install.
 Some Suggested Thermistors (Anything that is a 10k thermistor)
 * Pentair 520272
 * Hayward GLX-PC-12-KIT
