@@ -20,7 +20,7 @@ Some Suggested Standalone Circuits:
 * Adafruit [ADS1115 16-bit](https://www.adafruit.com/product/1085) 
 * Adafruit [ADS1015 12-bit](https://www.adafruit.com/product/1083)
 * Sparkfun [12 Bit ADC](https://www.sparkfun.com/products/15334)
-* Seeed Studio [4 Channel 16-bit ADS](https://www.seeedstudio.com/Grove-ADS1115-16-bit-ADC-p-4599.html?gclid=EAIaIQobChMIjOrMuOrW8QIV8BitBh1L1wVyEAQYAyABEgIIp_D_BwE)
+* Seeed Studio [4 Channel 16-bit ADC](https://www.seeedstudio.com/Grove-ADS1115-16-bit-ADC-p-4599.html?gclid=EAIaIQobChMIjOrMuOrW8QIV8BitBh1L1wVyEAQYAyABEgIIp_D_BwE)
 * One of the myriad of off-brand circuits based upon the ADS1115 or ADS1015
 
 2 - Thermistor: If you desire to read the water temperature on your pool with REM we suggest you get a 10k thermistor that is either encased in plastic or uses a stainless steel thermowell.  In any case both of these are installed by drilling a small hole into your plumbing somewhere then the probe is simply clamped to the pipe.  The ones designed for pool water temperature are the easiest to install.
