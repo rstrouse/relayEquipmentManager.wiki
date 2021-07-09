@@ -5,7 +5,8 @@ Temperature sensor support in REM can be accomplished using the I2c or SPI bus. 
 REM has built in support for 10k thermistors.  The algorithms to convert the resistance from the thermistor are built in and REM will calculate the temperature from the resistance for you.  There is also support for Atlas EZO-RTD and EZO-HUM which may be the right choice for you and really only involves adding the appropriate EZO devices to your Raspberry pi stack.
 
 ## Suggested Parts List
-This parts list will give you the ability to connect up to 4 temperature probes to your pi.
+This parts list will give you the ability to connect up to 4 temperature probes to your pi.  These parts are readily available and very inexpensive.
+
 1 - ADC: You can use any I2c controller for this but the easiest ones to implement are based upon the Texas Instruments ADS11x5 chip.  There are also a number of pi hats that make the job as simple as plugging it into the pi.  You may also use one of the several automation cards out there that have a 0-10v inputs to read the probe.  As of this writing only the ADS1115 and ADS1105 hats are supported.  We have not written the driver for the ADS1256 chip yet.
 Some Suggested Hats
 * Seeed Studios 4-Channel 16-bit ADC - [ADC Hat](https://www.seeedstudio.com/4-Channel-16-Bit-ADC-for-Raspberry-Pi-ADS1115.html)
