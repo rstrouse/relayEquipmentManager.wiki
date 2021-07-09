@@ -60,6 +60,8 @@ Now that REM knows all about your I2c bus.  You need to tell it that there is an
 Once you figure this out click on the address in the Devices list, check the Is Active checkbox and select ADS1x15 ADC from the Device dropdown.  Then click Save Device
 
 ### Step 3: Introduce your ADC to the Connected Ports
+Select the proper ADS chip from the converter dropdown.  This is the chip series used to make your ADC board.  The 16 or 12 bit chips are supported.  Choose the correct one or your results will be incorrect.
+
 The ADC now needs to know how to read the analog input channels where the thermistors are connected.  So if you connected the Thermistor to AIN0 then you will configure Channel #1 if you connected to AIN3 then you will configure Channel #4.  Click the gears icon next to the channel.  A dialog will appear allowing you to name the input.  Check the Enabled checkbox and give it a meaningful name.  For the Power Gain dropdown we are using 3v3 for the VCC (Voltage Collector to Collector) so select 2.048v there.  If you are drawing outside the lines of this guide a bit and are using 5v VCC then select 4.096 for the Power Gain.  If you want to know more about this setting you can burn a couple of hours on your favorite search engine.
 
 After you have made your changes to the Edit Channel dialog click the save button to dismiss it.  This does not save the channel settings back to REM at this point it only saves them locally on the browser until you configure all the channels.  When you are done setting up all your channels press the Save Device button.  The channels that you have configured should start reading the voltage from the divider we created earlier.
