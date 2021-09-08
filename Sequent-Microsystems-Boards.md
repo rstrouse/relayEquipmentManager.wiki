@@ -66,9 +66,18 @@ Examples:
   let k = 5;
   let logBase = 1 / Math.log(b);
   let log = Math.log(Math.max(0.1, info.cpuTemp-h)) * logBase;  // the Math.max is necessary to avoid infinity or isNaN errors
-  return 10*log + k;
+  return a*log + k;
   ```
    ![image](https://user-images.githubusercontent.com/1646840/132547041-e01e733b-93e1-4cea-b576-24ad4b2542c6.png)
+* Exponential curve ramping up with hotter temps:
+  ```js
+  // will start at ~100 degrees and increase logarithmically until 180 degrees
+  // Plug this into a graphic app like Desmos.com: y=a\left(1.025^{x}\right)
+  let a = 1.6;
+  let b = 1.025
+  return a*(Math.pow(b,info.cpuTemp));
+  ```
+  ![image](https://user-images.githubusercontent.com/1646840/132568770-e84d2df5-03cd-4034-a1e0-4e7a10cc9134.png)
 
 
   
