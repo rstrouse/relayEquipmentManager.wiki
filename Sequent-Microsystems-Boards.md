@@ -38,7 +38,7 @@ The script has access to the following variables:
 * options.units - [Use values.units in favor of this]
 * info.cpuTemp - CPU Temperature from incoming feed, if enabled
 
-Examples:
+Examples (examples here represent F values):
 * Off: `return 0;`
 * Constant power @ 33%: `return 33;`
 * Stair-step based of fan temp: 
@@ -71,7 +71,7 @@ Examples:
    ![image](https://user-images.githubusercontent.com/1646840/132547041-e01e733b-93e1-4cea-b576-24ad4b2542c6.png)
 * Exponential curve ramping up with hotter temps:
   ```js
-  // will start at ~100 degrees and increase logarithmically until 180 degrees
+  // will start at 0 degrees and increase logarithmically until 167 degrees at which point it will reach 100%
   // Plug this into a graphic app like Desmos.com: y=a\left(1.025^{x}\right)
   let a = 1.6;
   let b = 1.025
