@@ -72,7 +72,7 @@ Examples (examples here represent F values):
 * Exponential curve ramping up with hotter temps:
   ```js
   // will start at 0 degrees and increase logarithmically until 167 degrees at which point it will reach 100%
-  // Plug this into a graphic app like Desmos.com: y=a\left(1.025^{x}\right)
+  // Plug this into a graphic app like Desmos.com: y=a\left(b^{x}\right)
   let a = 1.6;
   let b = 1.025
   return a*(Math.pow(b,info.cpuTemp));
