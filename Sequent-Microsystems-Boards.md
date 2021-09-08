@@ -65,7 +65,7 @@ Examples:
   let h = 100;  // lower bound of temperature; below this will be 0
   let k = 5;
   let logBase = 1 / Math.log(b);
-  let log = Math.log(info.cpuTemp-h) * logBase;
+  let log = Math.log(Math.max(0.1, info.cpuTemp-h)) * logBase;  // the Math.max is necessary to avoid infinity or isNaN errors
   return 10*log + k;
   ```
    ![image](https://user-images.githubusercontent.com/1646840/132547041-e01e733b-93e1-4cea-b576-24ad4b2542c6.png)
