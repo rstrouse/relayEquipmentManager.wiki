@@ -80,5 +80,75 @@ Examples (examples here represent F values):
   ![image](https://user-images.githubusercontent.com/1646840/132568770-e84d2df5-03cd-4034-a1e0-4e7a10cc9134.png)
 
 
-  
+ # Sequent [Super] Watchdog
 
+The [Sequent Super Watchdog](https://sequentmicrosystems.com/collections/all-products/products/raspberry-pi-battery-backup) can be used to provide battery backup and automatically shutdown your Pi.  
+
+## Setup
+
+### Add to I2C Bus
+The Watchdog will show up on ID 48 (0x30).
+
+![image](https://user-images.githubusercontent.com/1646840/133914039-6d2443d0-ed67-4a61-bcb3-32e399974bd7.png)
+
+
+### Device Screen
+Once you save the device the following information/options will be available:
+
+![image](https://user-images.githubusercontent.com/1646840/133914068-25595708-ef02-4d92-8ee9-88fb72daad46.png)
+
+#### Device Info 
+1. Hardware and firmware version
+2. Script result - Result of the script (See settings below)
+
+#### Readings
+1. Charging Status - For the battery one of off, charging, charge complete, fault, unknown. 
+2. Pi Voltage - Power being provided to the Pi
+3. Source Voltage - As measured on the Watchdog
+4. Battery Voltage - Watchdog battery voltage
+5. WDT Restart - Number of times watchdog has restarted the Pi
+6. Reset Count - Press the button to zero out the WDT Restart count
+7. Temp - Temp of the board(?)
+
+#### Settings
+1. Units - Can be set to Celsius, Fahrenheit, or Kelvin. Only affects the display of the temp.
+2. Dev. Polling Interval - How often (in ms) should the script run to read the values/run the script/reset the watchdog timer.  NOTE: This time MUST be shorter than the period or the watchdog will restart the Pi.
+3. Period - The period is the interval at which the watchdog will reboot the Pi if no keep-alive (aka reset) is received. Set to 0 for disabled (no watchdog). Min is 1s (per the spec, but never set it below 3s) and max is 65,535s (~18h 12m hours). This value must be higher than the device polling interval.
+4. Default Period - The default period is the amount of time after a reboot that the Pi will reset if it doesn't receive a keep-alive (aka reset) signal. Default is 270s; min is 11s and max is 64,999s (~18 hours). This value must be higher than the device polling interval.
+5. Off Interval - Set the off interval (seconds), The Raspberry will kept off this amount of time when the repower operation is performed.
+6. Repower on Battery - "if the watchdog power off the Raspberry, will repower on battery only if this is true." (from the Sequent Github scripts)
+7. Power Button Enable - Enable or disable an external power button.
+8. Script - *BE VERY CAREFUL*.  This script can wreak havoc if you aren't careful.  The script is evaluated with every poll (see device polling interval).  You can set it to watch for certain power/battery conditions and automatically shut down your Pi.
+
+Whatever value is returned (as a string) will be displayed in the UI.
+
+The script has access to the following variables:
+* values.units - C, F or K.
+* values.chargeStatus
+* values.raspiVolts
+* values.sourceVolts
+* values.batteryVolts
+* value.watchdogRestarts
+* values.temp
+* options.readInterval - Amount of time (ms) between script evaluation and device polling
+* options.period
+* options.defaultPeriod
+* options.offInterval
+* options.rePowerOnBattery
+* options.powerButtonEnabled
+* options.name
+* options.units - [Use values.units in favor of this]
+* exec - used to run shell commands.  See [child process](https://nodejs.org/api/child_process.html#child_process_child_process_exec_command_options_callback).
+
+Example:
+* If the battery volts are <3 and the battery is not charging, shutdown/halt the Pi in 1 minute and stop PM2 processes immediately: 
+   ```js
+   if (values.batteryVoltage < 3 && values.chargeStatus.toLowerCase() !== `charging`) {
+       exec('sudo shutdown --halt --poweroff; pm2 stop all;', (error, stdout, stderr) => {
+          if (error !== null) return error;
+          if (stderr !== '') return stderr;
+          return stdout;
+       })
+   }
+   return `OK: ${new Date().toLocaleString()}`;
+   ```
