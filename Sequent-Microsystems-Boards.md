@@ -152,3 +152,39 @@ Example:
    }
    return `OK: ${new Date().toLocaleString()}`;
    ```
+# Sequent Building Automation Hat (MEGA-BAS)
+The building automation hat is a very versatile I/O device.  REM can control all aspects of this hat allowing you to configure multiple sensors.
+
+## Setup
+
+### Add to I2C Bus
+The MEGA-BAS should show up on ID 72 for the first installed card.  If it isn't automatically detected on the I2c tab then click the + symbol on the devices list and enter the address you selected for the card.  Refer to the user manual for setting the address jumper.
+![Sequent MEGA-BAS User Guide](https://cdn.shopify.com/s/files/1/0534/4392/0067/files/BuildingAutomation-UsersGuide.pdf?v=1635778531)
+
+Select the address for the card, check the Is Active checkbox and select the MEGA-BAS device type from the device dropdown.
+![image](https://user-images.githubusercontent.com/47839015/142556059-99c03d01-074c-448d-b565-a6a23b607847.png)
+
+Then after perform the above steps press the Save Device button.  This will add the MEGA-BAS into REM so that it can be configured.
+
+### Device Options
+The device options tab is used to configure the inputs and outputs on the MEGA-BAS.  From the Device Options tab you can very easily configure the board to read sensors, output signals to other controllers, and set up the RS485 port.
+
+#### General Tab
+The general tab will allow you to name the device and display the hardware and software version for the processor on the MEGA-BAS.  There is also a monitoring for the input voltage if you are powering the pi from the MEGA-BAS.  This card supports a 24v AC or DC input that will power the pi and peripherals.  
+
+NOTE: If you are using a 24vdc power supply the input voltage is taken after a bridge rectifier so the voltage will likely read 3+ volts less than the input voltage.  This is normal for DC voltage on a bridge rectifier.
+
+#### Inputs Tab
+The inputs tab will allow you to define up to 8 inputs.  These inputs each have a jumper setting that must be set prior to configuring them in REM. They can be configured as 10k or 1k thermistor, 0-10v signal, or dry contact inputs.
+![image](https://user-images.githubusercontent.com/47839015/142561799-d058c3da-ae6f-4d95-9fa9-5b2bf0896cf9.png)
+
+1. 10k or 1k thermistor:  You can hook a 10k or 1k thermistor directly to the input contacts.  First configure the jumper to the proper position then click on the gear icon for the input and configure it as you see below.  The input will read in kiloohms and should be fed to a generic device created on the Generic tab in REM.  Refer to the Thermistor setup instructions for setup.
+
+![image](https://user-images.githubusercontent.com/47839015/142562118-41c9c8b0-6bc1-4c4f-a67a-872b8f5bbfd3.png)
+
+2. Dry Contact: A dry contact sensor is on where the sensor reads that the connector is shorted between the contacts.  If it is shorted the input will read with a green light on the sensor display after it is configured.  Set the jumper for the input connector to the center position and define the input using the gears icon as a dry contact Input Type.
+
+![image](https://user-images.githubusercontent.com/47839015/142562608-fec78411-c65f-4c6d-bb14-8d603525929f.png)
+
+
+
