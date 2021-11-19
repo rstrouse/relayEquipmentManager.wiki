@@ -19,3 +19,18 @@ The screen will change and allow you to select the controller type for your rela
 
 ![image](https://user-images.githubusercontent.com/47839015/142660061-1887e66b-d056-426e-9fd4-6d7a5db0f3fc.png)
 
+### Configuring Individual Relays
+Initially all relays on the board are disabled.  This allows you to only enable the relays that are actively controlled in REM.  REM will not manage the relay states if you do not explicitly enable them.
+
+To configure each relay click the gears icon.  This will open a configuration screen allowing you to set the options for the specific relay.
+1. Name: Name your relay so that you remember what it is connected to.
+2. Enabled Checkbox:  If you do not enable the relay then REM will not control it.
+3. Startup State:  In most cases you should leave this on No Change.  However, when REM is first starting up, you can set the state of the relay.
+4. Invert Output Signal:  This allows you to change a high level trigger to a low level trigger or vice versa.
+5. On/Off Delays:  Relays that are used for such things as IntelliBrite switching may sometimes be too fast for the internal controller.  You can use these settings to delay the on/off sequencing if the attached light does not land on the correct theme.
+
+IMPORTANT:  After you change the properties of a relay you must press the Save Device button.
+
+![image](https://user-images.githubusercontent.com/47839015/142661826-75863661-d57c-4b4c-8e5c-2a1f2f0354e0.png)
+
+Once you have Saved the device you can click on the Relay and it should toggle on and off.
