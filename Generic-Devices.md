@@ -8,10 +8,13 @@ To add a new 10k Temperature probe, navigate to the Generic Devices tab in REM. 
 
 Step 1: You should first name the device with a catchy name that will signifies what the probe is for.  In our case we are creating an Air Temp Probe.
 Step 2: Enter the input type.  The choice here is dependent on what the 10k probe is attached to.  
-> Analog to Digital Converters: If you are using an analog to digital converter such as ADS11x5 then choose Raw Value.  Make sure you choose the proper bitness for the raw value.  For instance, if you are using a 10-bit ADC set the bitness to 10-bit Input.
-> Sequent MEGA-BAS: Sequent MEGA-BAS outputs its information in kOhms of resistance. So select the Input Type as Resistance and the Units as kohm.
-> 0-10v Inputs: If you are using a voltage divider then select the Input Type as Voltage.  You must provide the reference voltage in the Vcc Ref field.  This determines how the voltage offset translates to the temperature value.
-> Other Resistance: For other resistance based inputs, select the Resistance input type and be sure to set whether the units are supplied in Ohms or kOhms.
+> **Analog to Digital Converters**: If you are using an analog to digital converter such as ADS11x5 then choose Raw Value.  Make sure you choose the proper bitness for the raw value.  For instance, if you are using a 10-bit ADC set the bitness to 10-bit Input.
+
+> **Sequent MEGA-BAS**: Sequent MEGA-BAS outputs its information in kOhms of resistance. So select the Input Type as Resistance and the Units as kohm.
+
+> **0-10v Inputs**: If you are using a voltage divider then select the Input Type as Voltage.  You must provide the reference voltage in the Vcc Ref field.  This determines how the voltage offset translates to the temperature value.
+
+> **Other Resistance**: For other resistance based inputs, select the Resistance input type and be sure to set whether the units are supplied in Ohms or kOhms.
 
 ![image](https://user-images.githubusercontent.com/47839015/142676617-3037c6c7-fd58-4b78-8c36-6a0d1ae90357.png)
 
