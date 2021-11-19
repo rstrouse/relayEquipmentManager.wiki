@@ -186,5 +186,8 @@ The inputs tab will allow you to define up to 8 inputs.  These inputs each have 
 
 ![image](https://user-images.githubusercontent.com/47839015/142562608-fec78411-c65f-4c6d-bb14-8d603525929f.png)
 
+### RS-485 Tab
+If you are using the MEGA-BAS card to control RS-485 devices such as chlorinators, variable speed/flow pumps, or other devices change the Port Mode to RS485 Pass Thru.  This will change the transceiver on the MEGA-BAS to a serial RS-485 device connected to one of the comm ports on the Raspberry Pi.
 
+If you are intending to use the port as a MODBUS slave then use the MODBUS RTU setting.  From there you are on your own but essentially it will allow you to treat the MEGA-BAS as a MODBUS slave.  Refer to the Sequent documentation of available control sequences.
 
