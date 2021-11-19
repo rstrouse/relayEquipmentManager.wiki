@@ -182,6 +182,24 @@ The inputs tab will allow you to define up to 8 inputs.  These inputs each have 
 
 ![image](https://user-images.githubusercontent.com/47839015/142562118-41c9c8b0-6bc1-4c4f-a67a-872b8f5bbfd3.png)
 
+Once you have started receiving data from the input in the form of kOhms of resistance, as displayed on the input you need to configure a generic 10k Thermistor device.  Refer to the section to set this up and come back here to set up a feed to the generic 10k Thermistor device.  The generic device will convert this resistance value into temperature for you.
+
+Once you have created your generic Temperature probe come back here and set up a feed from the MEGA-BAS input to the sensor.
+
+Navigate to the Feeds tab on MEGA-BAS Device you created under the I2c Bus #(x) tab then Click the + on the Device Values Feeds list.  This will open up a dialog that will allow you to easily send the information to your 10k Temperature Probe device.
+
+![image](https://user-images.githubusercontent.com/47839015/142672578-c4ac213e-ae14-45b2-8186-182d725b08f2.png)
+
+Select Internal Devices from the Connection Dropdown and the dialog will change to allow you to enter the other required information.  Next select the Send Value.  This should be one the `0-10v in #(x) value` options where x is equal to the input number connected to the probe.  IMPORTANT:  Make sure you select the option that ends in value.  The other options send more information than the Generic probe is expecting.
+
+Leave the Sampling at 1 for now but if the probe reads erratically you can increase the sampling number to take several reads then choose the median value to send to the Generic device.
+
+From the to Device dropdown select the generic 10k probe you created earlier.  The Input should be set to adcValue.
+
+![image](https://user-images.githubusercontent.com/47839015/142673678-27ef9189-194a-4bdd-9c77-95e3a5dd279e.png)
+
+When you have completed entering the information press the Save button and it will add an entry to the Device Feeds list.  Go back to your Generic probe and you will see that it is converting the resistance reading from the MEGA-BAS input into temperature.
+
 2. Dry Contact: A dry contact sensor is on where the sensor reads that the connector is shorted between the contacts.  If it is shorted the input will read with a green light on the sensor display after it is configured.  Set the jumper for the input connector to the center position and define the input using the gears icon as a dry contact Input Type.
 
 ![image](https://user-images.githubusercontent.com/47839015/142562608-fec78411-c65f-4c6d-bb14-8d603525929f.png)
