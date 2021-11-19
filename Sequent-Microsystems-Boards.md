@@ -207,5 +207,12 @@ When you have completed entering the information press the Save button and it wi
 #### RS-485 Tab
 If you are using the MEGA-BAS card to control RS-485 devices such as chlorinators, variable speed/flow pumps, or other devices change the Port Mode to RS485 Pass Thru.  This will change the transceiver on the MEGA-BAS to a serial RS-485 device connected to one of the comm ports on the Raspberry Pi.
 
+To enable the Raspberry Pi to use the serial port you will need to change the configuration.  Either enable the Serial Port interface from the UI at Preferences --> Raspberry Pi configuration or use `raspi-config` from the command line.  Enable the serial port in either place then reboot the pi.  Also make sure you have the Serial Console disabled as this will interfere.
+
+![image](https://user-images.githubusercontent.com/47839015/142691474-0ac31f04-4df9-4545-9c07-dcf950f4dcfa.png)
+
+Once you have enabled the serial port it should show as ttyS0 by running the command `ls /dev/ttyS0` this will also be the port name when referencing the RS485 port.
+
 If you are intending to use the port as a MODBUS slave then use the MODBUS RTU setting.  From there you are on your own but essentially it will allow you to treat the MEGA-BAS as a MODBUS slave.  Refer to the Sequent documentation of available control sequences.
+
 
