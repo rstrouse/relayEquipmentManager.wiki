@@ -182,7 +182,7 @@ The inputs tab will allow you to define up to 8 inputs.  These inputs each have 
 
 ![image](https://user-images.githubusercontent.com/47839015/142562118-41c9c8b0-6bc1-4c4f-a67a-872b8f5bbfd3.png)
 
-Once you have started receiving data from the input in the form of kOhms of resistance, as displayed on the input you need to configure a generic 10k Thermistor device.  Refer to the section to set this up and come back here to set up a feed to the generic 10k Thermistor device.  The generic device will convert this resistance value into temperature for you.
+Once you have started receiving data from the input in the form of kOhms of resistance, as displayed on the input you need to configure a generic 10k Thermistor device.  Refer to the [10k Temperature Probe](https://github.com/rstrouse/relayEquipmentManager/wiki/Generic-Devices#10k-temperature-probes)section to set this up and come back here to set up a feed to the generic 10k Thermistor device.  The generic device will convert this resistance value into temperature for you.
 
 Once you have created your generic Temperature probe come back here and set up a feed from the MEGA-BAS input to the sensor.
 
