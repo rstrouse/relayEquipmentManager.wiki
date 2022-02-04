@@ -215,4 +215,15 @@ Once you have enabled the serial port it should show as ttyS0 by running the com
 
 If you are intending to use the port as a MODBUS slave then use the MODBUS RTU setting.  From there you are on your own but essentially it will allow you to treat the MEGA-BAS as a MODBUS slave.  Refer to the Sequent documentation of available control sequences.
 
+# Sequent Relay Hats
 
+Sequent Relay Hats can be setup using the [Multi Relay Board](https://github.com/rstrouse/relayEquipmentManager/wiki/I2c-Multi-Relays) option.
+
+## Sequent 8-Relay Hat Reset Button
+This button is pre-wired to GPIO26 (Pin#37).  You can enable this GPIO input pin but if the state is not triggered, you need to tell the O/S to set the internal pull-up resistor.
+
+To do this, add the following line to `/boot/config.txt`.  
+```
+gpio=26=ip,pu
+```
+You can find a handy script to monitor and shut down the Pi at [Sparkfun](https://learn.sparkfun.com/tutorials/raspberry-pi-safe-reboot-and-shutdown-button/all#example-2-safe-reboot-and-shutdown).  (And if you think this should be enabled through REM, open an issue or complain about it on the [Gitter](https://gitter.im/nodejs-poolController/Lobby) forums.)
