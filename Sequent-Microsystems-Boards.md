@@ -143,7 +143,7 @@ The script has access to the following variables:
 Example:
 * If the battery volts are <3 and the battery is not charging, shutdown/halt the Pi in 1 minute and stop PM2 processes immediately: 
    ```js
-   if (values.batteryVoltage < 3 && values.chargeStatus.toLowerCase() !== `charging`) {
+   if (values.batteryVolts < 3 && values.chargeStatus.toLowerCase() !== `charging`) {
        exec('sudo shutdown --halt --poweroff; pm2 stop all;', (error, stdout, stderr) => {
           if (error !== null) return error;
           if (stderr !== '') return stderr;
