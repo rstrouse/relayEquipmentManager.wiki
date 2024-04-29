@@ -21,4 +21,14 @@ Step 2: Enter the input type.  The choice here is dependent on what the 10k prob
 Once you have completed setting up the 10k Temperature probe press the save button and it will be added to the Generic Devices list.  However, you should not be seeing temperature readings yet on the probe until you set up a feed to feed this new probe.
 
 
+### RasPi CPU Temp
 
+You can add a device to automatically monitor the CPU temperature.  This is useful for controlling enclosure fans, for example.
+
+![2024-04-29_14-16-11](https://github.com/rstrouse/relayEquipmentManager/assets/1646840/ab4ee749-a310-42af-9d95-1e9ba41c7507)
+
+#### Feeding CPU Temp to a Relay
+
+You can further feed the CPU temp to a relay and have it control the relay state when a certain condition is true (eg temp > 90).  
+
+![2024-04-29_14-17-00](https://github.com/rstrouse/relayEquipmentManager/assets/1646840/68371c95-e314-482d-b3ae-d37a85c272be)
